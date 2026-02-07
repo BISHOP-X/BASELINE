@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Dashboard - Critical Risk State</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                        "alert-red": "#FF3333",
+                        "alert-bg": "#3c0d0d",
+                        "surface-dark": "#1c1833",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 10px rgba(255, 51, 51, 0.3), 0 0 20px rgba(255, 51, 51, 0.2)',
+                        'neon-blue': '0 0 10px rgba(50, 17, 212, 0.3), 0 0 20px rgba(50, 17, 212, 0.2)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for futuristic feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131022; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b3267; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3211d4; 
+        }
+
+        .glass-panel {
+            background: rgba(28, 24, 51, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .risk-glow {
+            box-shadow: inset 0 0 20px rgba(255, 51, 51, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#141122] dark:text-white font-display overflow-x-hidden transition-colors duration-200">
+<div class="relative min-h-screen flex flex-col">
+<!-- Background Ambient Effect -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-alert-red/10 blur-[120px] rounded-full"></div>
+<!-- Subtle grid overlay -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+</div>
+<!-- Sticky Alert Banner -->
+<div class="sticky top-0 z-50 bg-alert-red text-white flex justify-center items-center py-2 px-4 shadow-[0_0_20px_rgba(255,51,51,0.4)] animate-pulse-slow">
+<span class="material-symbols-outlined mr-2">warning</span>
+<span class="font-bold tracking-widest text-sm md:text-base uppercase">Critical Academic Risk Detected</span>
+</div>
+<!-- Navigation -->
+<header class="relative z-40 border-b border-[#292348] glass-panel px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary bg-white/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-white text-lg font-bold tracking-wider uppercase hidden sm:block">Babcock University <span class="text-white/50 mx-2">|</span> EWS</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-2 px-3 py-1 rounded bg-alert-bg border border-alert-red/30">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-alert-red opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-alert-red"></span>
+</span>
+<span class="text-xs font-bold text-alert-red tracking-wider">SYSTEM ALERT ACTIVE</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/20 border border-primary/40 hover:bg-primary/40 transition-all text-sm font-bold tracking-wide">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="hidden sm:inline">Advisor Dashboard</span>
+</button>
+<div class="size-10 rounded-full border border-white/10 bg-center bg-cover relative" data-alt="Advisor profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBSvK52CF0LgTgv_gbingqrzw5mgaFo1rSHk6VGsQ_2e22wuVuMWFnIF8AMSxmkv4g-wslhSU7iy2j1MOJIrAfQ3Ha0tWKjqU56cyg7xucbZCrG4-swrJhJOpSloZO3en_qgk3EG9go4Oz6UfYxxE_YRoaIs-bTnlZ5rUFZYP4ELbEcqdbuI3VpJkYCOwKpj96G6hHSBwq_z1b0htExBS5JZdRNAPlTZM9d6rD2otPXJqbarV--7ecQtpUEx34wfywJHmbi1HRipkM");'>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-[#131022]"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 p-4 md:p-8 lg:px-12 max-w-[1600px] mx-auto w-full">
+<!-- Headline Area -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b border-white/5 pb-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-alert-red font-mono text-sm tracking-widest">CASE ID: #882-X9</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-alert-red/20 text-alert-red border border-alert-red/30">HIGH PRIORITY</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">
+<span class="text-white/40">Student:</span> Adebayo, Femi
+                    </h1>
+<p class="text-white/60 font-mono text-sm uppercase tracking-wide">Dept. Computer Science • Year 3 • Sem 2</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                        Contact Student
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-alert-red hover:bg-red-600 transition-all text-white text-sm font-bold shadow-neon-red">
+<span class="material-symbols-outlined text-[18px]">emergency_home</span>
+                        Initiate Intervention
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Student Profile & Quick Stats (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Profile Card -->
+<div class="glass-panel p-6 rounded-2xl border-l-4 border-l-alert-red relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-50">
+<span class="material-symbols-outlined text-6xl text-alert-red rotate-12">warning</span>
+</div>
+<div class="flex gap-5 items-start relative z-10">
+<div class="w-24 h-24 rounded-xl bg-cover bg-center border-2 border-alert-red shadow-neon-red" data-alt="Student portrait with red tint" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAa_ejraAvSixCVZ3ZyaJSYuGHezmcDYtRNm_xJ3BQlTF_-AIUQi1k2jIUH9NQBJDUx9KNXTpnwuHWCJnFxzsAdHg0_rcU1McZfDzmTiqITPj-KPcNDSiDCVIY85QID2xsWwrAJQJtMgN5BSpchdKEm1xkGJMhWVGU5nOxiDeZlRgA8QMo7Rct7xJpFXO37DEjln040viVl7OL5Zavf8Q-ql8Jx3_YWWazDzQtMl8YY5DMhzVIhbO-3-UmzoGFEYw6leB81raJqPFQ");'>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-bold text-white leading-tight">Adebayo, Femi</h3>
+<p class="text-white/60 text-sm">ID: 21/0045</p>
+<div class="mt-2 inline-flex items-center px-2 py-1 rounded bg-alert-red/20 text-alert-red text-xs font-bold border border-alert-red/40 w-fit">
+                                    STATUS: AT RISK
+                                </div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-white/10 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/60">Current GPA</span>
+<span class="text-white font-mono text-lg">1.85 <span class="text-alert-red text-xs">(-1.2)</span></span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/60">Attendance</span>
+<span class="text-alert-red font-bold font-mono text-lg">58%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-white/60">Advisor</span>
+<span class="text-white text-right">Dr. Okafor N.</span>
+</div>
+</div>
+</div>
+<!-- Risk Factors List -->
+<div class="glass-panel p-6 rounded-2xl">
+<h3 class="text-white font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-alert-red">report</span>
+                            Risk Factors
+                        </h3>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-alert-bg/50 border border-alert-red/20">
+<span class="material-symbols-outlined text-alert-red text-sm mt-0.5">trending_down</span>
+<div>
+<p class="text-white text-sm font-medium">Sharp GPA Decline</p>
+<p class="text-white/50 text-xs">Dropped from 3.05 to 1.85 in one semester.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-background-dark border border-white/5">
+<span class="material-symbols-outlined text-alert-red text-sm mt-0.5">event_busy</span>
+<div>
+<p class="text-white text-sm font-medium">Consecutive Absences</p>
+<p class="text-white/50 text-xs">Missed last 4 'Data Structures' labs.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-background-dark border border-white/5">
+<span class="material-symbols-outlined text-alert-red text-sm mt-0.5">payments</span>
+<div>
+<p class="text-white text-sm font-medium">Financial Hold</p>
+<p class="text-white/50 text-xs">Outstanding tuition payment pending.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Column: Primary Visualizations (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Critical Gauge -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col items-center justify-center relative min-h-[360px] risk-glow">
+<h3 class="absolute top-6 left-6 text-white/70 font-bold uppercase tracking-widest text-sm">Academic Health Index</h3>
+<!-- Decorative SVG Gauge -->
+<div class="relative size-64 flex items-center justify-center">
+<!-- Background Circle -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/5" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+<!-- Progress Arc (approx 15% health) -->
+<circle class="text-alert-red animate-pulse drop-shadow-[0_0_10px_rgba(255,51,51,0.8)]" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691" stroke-dashoffset="580" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<!-- Inner Content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-6xl font-display font-bold text-white tracking-tighter">13<span class="text-2xl text-white/50">%</span></span>
+<span class="text-alert-red font-bold uppercase tracking-widest text-sm mt-2 animate-pulse">Critical</span>
+</div>
+<!-- Orbiting glint -->
+<div class="absolute inset-0 animate-spin" style="animation-duration: 10s;">
+<div class="h-full w-full rounded-full border border-white/10 border-t-alert-red/50"></div>
+</div>
+</div>
+<div class="mt-8 w-full">
+<div class="flex justify-between text-xs uppercase tracking-wider text-white/40 mb-2">
+<span>Health History (6 mo)</span>
+<span>Projected</span>
+</div>
+<!-- Mini Sparkline visualization -->
+<div class="flex items-end gap-1 h-12 w-full">
+<div class="flex-1 bg-primary/40 h-[80%] rounded-sm"></div>
+<div class="flex-1 bg-primary/40 h-[75%] rounded-sm"></div>
+<div class="flex-1 bg-primary/40 h-[70%] rounded-sm"></div>
+<div class="flex-1 bg-primary/40 h-[60%] rounded-sm"></div>
+<div class="flex-1 bg-primary/30 h-[50%] rounded-sm"></div>
+<div class="flex-1 bg-alert-red/60 h-[30%] rounded-sm"></div>
+<div class="flex-1 bg-alert-red h-[15%] rounded-sm animate-pulse"></div>
+<!-- Projection -->
+<div class="flex-1 border border-alert-red/30 bg-transparent h-[10%] rounded-sm border-dashed ml-1 opacity-50"></div>
+<div class="flex-1 border border-alert-red/30 bg-transparent h-[5%] rounded-sm border-dashed opacity-50"></div>
+</div>
+</div>
+</div>
+<!-- Prediction Card -->
+<div class="glass-panel p-6 rounded-2xl border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-white font-bold">Failure Probability</h3>
+<p class="text-white/40 text-xs mt-1">AI Confidence: 94%</p>
+</div>
+<span class="text-4xl font-mono font-bold text-alert-red">87%</span>
+</div>
+<div class="w-full bg-surface-dark rounded-full h-4 overflow-hidden relative">
+<div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.3)_50%,transparent_75%)] bg-[length:10px_10px]"></div>
+<div class="bg-gradient-to-r from-primary to-alert-red h-full rounded-full" style="width: 87%"></div>
+</div>
+<p class="mt-3 text-xs text-white/60">
+<span class="text-alert-red font-bold">WARNING:</span> Without intervention within 7 days, probability increases to 92%.
+                        </p>
+</div>
+</div>
+<!-- Right Column: Course specifics & Actions (3 cols) -->
+<div class="lg:col-span-3 flex flex-col gap-6">
+<!-- Failing Courses -->
+<div class="glass-panel rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="p-4 border-b border-white/10 bg-white/5">
+<h3 class="text-white font-bold text-sm uppercase tracking-wide">Course Breakdown</h3>
+</div>
+<div class="flex-1 p-4 space-y-4 overflow-y-auto max-h-[400px]">
+<!-- Course Item 1 -->
+<div class="p-3 bg-alert-bg/40 border border-alert-red/30 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-white font-bold text-sm">COSC 201</span>
+<span class="text-alert-red font-mono font-bold text-sm">F (32%)</span>
+</div>
+<p class="text-white/60 text-xs mb-2">Data Structures &amp; Algo</p>
+<div class="w-full bg-black/40 h-1.5 rounded-full overflow-hidden">
+<div class="bg-alert-red h-full w-[32%]"></div>
+</div>
+</div>
+<!-- Course Item 2 -->
+<div class="p-3 bg-surface-dark border border-white/5 rounded-lg opacity-75">
+<div class="flex justify-between items-start mb-2">
+<span class="text-white font-bold text-sm">GEDS 221</span>
+<span class="text-yellow-500 font-mono font-bold text-sm">C (55%)</span>
+</div>
+<p class="text-white/60 text-xs mb-2">Citizenship &amp; Governance</p>
+<div class="w-full bg-black/40 h-1.5 rounded-full overflow-hidden">
+<div class="bg-yellow-500 h-full w-[55%]"></div>
+</div>
+</div>
+<!-- Course Item 3 -->
+<div class="p-3 bg-alert-bg/40 border border-alert-red/30 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-white font-bold text-sm">MATH 203</span>
+<span class="text-alert-red font-mono font-bold text-sm">D- (41%)</span>
+</div>
+<p class="text-white/60 text-xs mb-2">Linear Algebra</p>
+<div class="w-full bg-black/40 h-1.5 rounded-full overflow-hidden">
+<div class="bg-alert-red h-full w-[41%]"></div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-white/10">
+<button class="w-full py-2 rounded border border-white/20 text-white/60 text-xs uppercase hover:bg-white/5 transition-colors">
+                                View Full Transcript
+                            </button>
+</div>
+</div>
+<!-- Quick Actions Panel -->
+<div class="glass-panel p-5 rounded-2xl">
+<h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wide">Rapid Intervention</h3>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded bg-primary/20 hover:bg-primary/30 border border-primary/30 text-white text-sm transition-all group">
+<span>Message Parents</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded bg-primary/20 hover:bg-primary/30 border border-primary/30 text-white text-sm transition-all group">
+<span>Schedule Meeting</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">calendar_clock</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 text-sm transition-all group">
+<span>View Counseling Log</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats / Timeline -->
+<div class="mt-6 glass-panel p-6 rounded-2xl border-t border-alert-red/20 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-alert-red/5 via-transparent to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row justify-between items-end gap-4 relative z-10">
+<div>
+<h4 class="text-white font-bold text-lg mb-1">Predictive Outcome Timeline</h4>
+<p class="text-white/50 text-sm max-w-xl">
+                            Based on current trajectory, student is likely to enter probation status by end of semester. Dropout risk escalates significantly after Nov 15th without intervention.
+                        </p>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<div class="text-xs text-white/40 uppercase tracking-widest mb-1">Days Until Finals</div>
+<div class="text-2xl font-mono text-white font-bold">42</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-white/40 uppercase tracking-widest mb-1">Intervention Window</div>
+<div class="text-2xl font-mono text-alert-red font-bold animate-pulse">4 Days</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-8 border-t border-[#292348] py-6 text-center relative z-10 bg-[#141122]">
+<div class="flex flex-col items-center gap-2">
+<p class="text-[#9b92c9] text-xs font-mono tracking-widest">BABCOCK UNIVERSITY EARLY WARNING SYSTEM V3.4</p>
+<div class="flex items-center gap-2 text-[10px] text-white/30 uppercase">
+<span>Confidential Data</span>
+<span>•</span>
+<span>Generated: 2023-10-24 14:32:01 UTC</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

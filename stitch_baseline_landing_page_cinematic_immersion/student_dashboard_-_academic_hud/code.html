@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Dashboard - Pilot HUD</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                        "hud-teal": "#0bda6c",
+                        "hud-dark": "#1a162e",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #292348 1px, transparent 1px), linear-gradient(to bottom, #292348 1px, transparent 1px)",
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(11, 218, 108, 0.2)' },
+                            '50%': { boxShadow: '0 0 40px rgba(11, 218, 108, 0.5)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cyberpunk feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131022; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #292348; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3211d4; 
+        }
+        
+        /* HUD Grid Background */
+        .cyber-grid {
+            background-size: 40px 40px;
+            mask-image: linear-gradient(to bottom, transparent, 10% black, 90% black, transparent);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased">
+<div class="relative min-h-screen flex flex-col w-full">
+<!-- Background Effects -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute inset-0 bg-background-dark"></div>
+<div class="absolute inset-0 bg-grid-pattern opacity-[0.07] cyber-grid"></div>
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<!-- Vignette -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#131022_90%)]"></div>
+</div>
+<!-- Content Wrapper -->
+<div class="relative z-10 flex flex-col flex-grow layout-container max-w-[1440px] mx-auto w-full px-4 md:px-8 lg:px-16">
+<!-- Navbar -->
+<header class="flex items-center justify-between border-b border-[#292348] py-4 mb-8 backdrop-blur-sm bg-background-dark/50 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-white">
+<div class="flex items-center justify-center size-10 rounded bg-primary/20 text-primary border border-primary/30">
+<span class="material-symbols-outlined text-[24px]">flight_takeoff</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-wider">SYSTEM STATUS: <span class="text-hud-teal animate-pulse">ONLINE</span></h2>
+<p class="text-xs text-slate-400 font-mono tracking-widest">UNIT ID: 884-DELTA</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Action Buttons -->
+<div class="flex gap-3">
+<button class="flex items-center justify-center size-10 rounded-lg bg-[#292348] hover:bg-primary transition-colors text-white border border-white/5 relative group">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full animate-ping"></span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg bg-[#292348] hover:bg-red-900/50 hover:text-red-400 transition-colors text-white border border-white/5">
+<span class="material-symbols-outlined text-[20px]">power_settings_new</span>
+</button>
+</div>
+<!-- Profile -->
+<div class="flex items-center gap-3 pl-6 border-l border-[#292348]">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold">Cadet A. Johnson</p>
+<p class="text-xs text-primary font-mono">Level 4 Scholar</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-primary/50" data-alt="Futuristic portrait of a student pilot in uniform" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2UqgYL1955BmL5XsgckSVwLuRp34lfyB_LwyA4e8XkdM1Y3c56C-U2tN5LWl7tYKxBdx8ZG2JeJIOJT30TBTiiBUgCOJjc_869LnQ3gNrX-9rK08LAx0-5bFSgKfdSyUflplNpQCFnshbN8P9ms-mgm-BR0NAU3yD2aSBMU-rVZ7nFiXZObcH7g5CMUW-s9yEBwLdjrCMvs5Y-sqBoG6huVV4NlqmXcgtIf1Z7Jj-_hjN1XuzHIklI73fAVphwIWZ3YryPRoPjx8");'></div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Area -->
+<main class="flex flex-col gap-8 pb-12">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4 border-l-4 border-primary pl-6 py-2">
+<div class="flex flex-col gap-1">
+<h1 class="text-white text-4xl md:text-5xl font-bold uppercase tracking-tight">Command Deck</h1>
+<p class="text-[#9b92c9] text-lg font-light tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">radar</span>
+                            Semester Trajectory: Optimal
+                        </p>
+</div>
+<div class="font-mono text-sm text-[#9b92c9] bg-[#292348]/50 px-3 py-1 rounded border border-white/5">
+                        T-MINUS 14 DAYS TO FINALS
+                    </div>
+</div>
+<!-- HUD & Stats Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Left Telemetry (3 cols) -->
+<div class="lg:col-span-3 flex flex-col gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-[#1a162e] border border-[#3b3267] p-5 rounded-xl flex flex-col gap-3 relative overflow-hidden group hover:border-primary/50 transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">fact_check</span>
+</div>
+<p class="text-[#9b92c9] text-xs font-mono uppercase tracking-widest">Attendance Integrity</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-white">98%</span>
+<span class="text-xs text-hud-teal flex items-center"><span class="material-symbols-outlined text-[14px] mr-0.5">arrow_upward</span> STABLE</span>
+</div>
+<div class="w-full bg-[#292348] h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-cyan-400 h-full w-[98%] shadow-[0_0_10px_rgba(50,17,212,0.5)]"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-[#1a162e] border border-[#3b3267] p-5 rounded-xl flex flex-col gap-3 relative overflow-hidden group hover:border-primary/50 transition-colors">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">warning</span>
+</div>
+<p class="text-[#9b92c9] text-xs font-mono uppercase tracking-widest">Pending Missions</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-white">3</span>
+<span class="text-xs text-orange-400 font-mono">DUE &lt; 48HRS</span>
+</div>
+<div class="flex flex-col gap-2 mt-1">
+<div class="flex justify-between text-xs text-slate-400">
+<span>Algorithms Proj.</span>
+<span class="text-white">4h remaining</span>
+</div>
+<div class="flex justify-between text-xs text-slate-400">
+<span>Calculus Quiz</span>
+<span class="text-white">12h remaining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center HUD (6 cols) -->
+<div class="lg:col-span-6 flex items-center justify-center relative min-h-[400px]">
+<!-- Decorative Circles Behind -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-[360px] h-[360px] border border-[#292348] rounded-full animate-spin-slow opacity-30 border-dashed"></div>
+<div class="absolute w-[300px] h-[300px] border border-[#3211d4]/20 rounded-full"></div>
+</div>
+<!-- Main Gauge -->
+<div class="relative w-[280px] h-[280px] rounded-full bg-[#131022] border-4 border-[#292348] flex items-center justify-center shadow-[0_0_60px_-10px_rgba(11,218,108,0.15)]">
+<!-- Glowing Ring (Progress) -->
+<div class="absolute inset-[-4px] rounded-full border-4 border-t-hud-teal border-r-hud-teal border-b-transparent border-l-hud-teal rotate-[-45deg] animate-pulse-glow"></div>
+<!-- Inner Content -->
+<div class="flex flex-col items-center justify-center text-center z-10 space-y-2">
+<span class="material-symbols-outlined text-hud-teal text-4xl mb-2 opacity-80">health_metrics</span>
+<h2 class="text-6xl font-bold text-white tracking-tighter drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">4.5</h2>
+<p class="text-sm text-[#9b92c9] font-mono tracking-widest uppercase">GPA Status</p>
+<div class="px-3 py-1 rounded-full bg-hud-teal/10 border border-hud-teal/30 text-hud-teal text-xs font-bold uppercase tracking-wider flex items-center gap-2 mt-2">
+<span class="w-2 h-2 rounded-full bg-hud-teal animate-pulse"></span>
+                                    Optimal
+                                </div>
+</div>
+</div>
+</div>
+<!-- Right Telemetry (3 cols) -->
+<div class="lg:col-span-3 flex flex-col gap-4">
+<!-- Financial Widget -->
+<div class="bg-[#1a162e] border border-[#3b3267] p-5 rounded-xl flex flex-col gap-2 group hover:border-primary/50 transition-colors h-full">
+<div class="flex justify-between items-center mb-2">
+<p class="text-[#9b92c9] text-xs font-mono uppercase tracking-widest">Financials</p>
+<span class="material-symbols-outlined text-slate-500 text-sm">account_balance_wallet</span>
+</div>
+<p class="text-2xl font-bold text-white">Paid</p>
+<p class="text-xs text-slate-400">Next due: Spring 2024</p>
+<div class="mt-auto pt-4 border-t border-white/5">
+<button class="w-full py-2 bg-[#292348] hover:bg-primary text-white text-xs font-bold uppercase tracking-wider rounded transition-colors">
+                                    View Ledger
+                                </button>
+</div>
+</div>
+<!-- Mini Alert -->
+<div class="bg-gradient-to-br from-[#1a162e] to-primary/20 border border-primary/30 p-5 rounded-xl flex items-center gap-4">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white shadow-[0_0_15px_rgba(50,17,212,0.6)]">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">New Policy</p>
+<p class="text-xs text-slate-300">Exam protocols updated.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mission Cards (Course List) -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+<span class="w-1 h-6 bg-primary rounded-full"></span>
+                            Active Missions
+                        </h3>
+<div class="flex gap-2">
+<button class="text-xs text-[#9b92c9] hover:text-white uppercase font-mono tracking-wider">View All</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-[#1a162e] rounded-xl overflow-hidden border border-[#3b3267] hover:border-primary hover:shadow-[0_0_20px_rgba(50,17,212,0.2)] transition-all duration-300 group">
+<!-- Abstract Header -->
+<div class="h-24 bg-gradient-to-r from-primary to-purple-800 relative overflow-hidden" data-alt="Abstract blue and purple gradient geometric pattern">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+<div class="absolute bottom-0 left-0 p-4 w-full bg-gradient-to-t from-[#1a162e] to-transparent">
+<span class="px-2 py-1 bg-black/30 backdrop-blur-md rounded text-[10px] font-mono text-white border border-white/10">COSC 401</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Artificial Intelligence</h4>
+<p class="text-xs text-slate-400">Dr. Sarah Connor</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-white">A</p>
+<p class="text-[10px] text-hud-teal font-mono uppercase">+Ascending</p>
+</div>
+</div>
+<div class="w-full bg-[#292348] h-1 rounded mb-4">
+<div class="bg-white h-full w-[92%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-slate-500 font-mono">NEXT: LAB REPORT</span>
+<button class="text-xs font-bold text-white bg-[#292348] hover:bg-primary px-3 py-2 rounded transition-colors">
+                                        ACCESS DATA
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#1a162e] rounded-xl overflow-hidden border border-[#3b3267] hover:border-primary hover:shadow-[0_0_20px_rgba(50,17,212,0.2)] transition-all duration-300 group">
+<!-- Abstract Header -->
+<div class="h-24 bg-gradient-to-r from-teal-900 to-emerald-700 relative overflow-hidden" data-alt="Abstract green and teal gradient geometric pattern">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
+<div class="absolute bottom-0 left-0 p-4 w-full bg-gradient-to-t from-[#1a162e] to-transparent">
+<span class="px-2 py-1 bg-black/30 backdrop-blur-md rounded text-[10px] font-mono text-white border border-white/10">MATH 302</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Advanced Calculus</h4>
+<p class="text-xs text-slate-400">Prof. J. Nash</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-white">B+</p>
+<p class="text-[10px] text-orange-400 font-mono uppercase">=Stable</p>
+</div>
+</div>
+<div class="w-full bg-[#292348] h-1 rounded mb-4">
+<div class="bg-white h-full w-[85%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-slate-500 font-mono">NEXT: MIDTERM</span>
+<button class="text-xs font-bold text-white bg-[#292348] hover:bg-primary px-3 py-2 rounded transition-colors">
+                                        ACCESS DATA
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#1a162e] rounded-xl overflow-hidden border border-[#3b3267] hover:border-primary hover:shadow-[0_0_20px_rgba(50,17,212,0.2)] transition-all duration-300 group">
+<!-- Abstract Header -->
+<div class="h-24 bg-gradient-to-r from-orange-900 to-red-800 relative overflow-hidden" data-alt="Abstract orange and red gradient geometric pattern">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+<div class="absolute bottom-0 left-0 p-4 w-full bg-gradient-to-t from-[#1a162e] to-transparent">
+<span class="px-2 py-1 bg-black/30 backdrop-blur-md rounded text-[10px] font-mono text-white border border-white/10">GEDS 001</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-orange-400 transition-colors">General Studies</h4>
+<p class="text-xs text-slate-400">Dr. A. Einstein</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-white">A</p>
+<p class="text-[10px] text-hud-teal font-mono uppercase">+Ascending</p>
+</div>
+</div>
+<div class="w-full bg-[#292348] h-1 rounded mb-4">
+<div class="bg-white h-full w-[95%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-slate-500 font-mono">NEXT: ESSAY</span>
+<button class="text-xs font-bold text-white bg-[#292348] hover:bg-primary px-3 py-2 rounded transition-colors">
+                                        ACCESS DATA
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Dock / Footer -->
+<footer class="sticky bottom-4 z-50 flex justify-center mt-auto pb-4">
+<nav class="bg-[#1a162e]/90 backdrop-blur-lg border border-white/10 rounded-2xl px-6 py-3 flex items-center gap-8 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
+<button class="flex flex-col items-center gap-1 text-primary group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Bridge</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">school</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Courses</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Comms</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Config</span>
+</button>
+</nav>
+</footer>
+</div>
+</div>
+</body></html>

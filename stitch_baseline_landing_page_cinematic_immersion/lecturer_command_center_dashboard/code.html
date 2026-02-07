@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lecturer Command Center Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "primary-light": "#5b3cf5",
+                        "accent-alert": "#ff2a2a",
+                        "accent-warning": "#ffae00",
+                        "accent-success": "#00ff9d",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-bg": "rgba(20, 17, 34, 0.7)",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0814", // Deep dark blue almost black
+                        "surface-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(rgba(50, 17, 212, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(50, 17, 212, 0.05) 1px, transparent 1px)",
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 20px rgba(50, 17, 212, 0.3)',
+                        'glow-alert': '0 0 15px rgba(255, 42, 42, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Scanline Effect */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            opacity: 0.15;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(19, 16, 34, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-panel-active {
+            background: rgba(50, 17, 212, 0.15);
+            border: 1px solid rgba(50, 17, 212, 0.4);
+            box-shadow: 0 0 15px rgba(50, 17, 212, 0.15);
+        }
+
+        /* Scrollbar styling for a tech look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0814; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3211d4; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5b3cf5; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white overflow-hidden h-screen flex relative">
+<!-- Scanline Overlay -->
+<div class="scanlines h-full w-full fixed inset-0"></div>
+<!-- Background Grid -->
+<div class="fixed inset-0 bg-grid-pattern bg-[length:40px_40px] pointer-events-none z-0"></div>
+<!-- Sidebar Navigation -->
+<nav class="relative z-20 flex w-[280px] flex-col glass-panel h-full border-r border-glass-border">
+<div class="p-6 flex flex-col gap-8 h-full">
+<!-- User Profile -->
+<div class="flex items-center gap-4 pb-6 border-b border-glass-border">
+<div class="relative">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 border-2 border-primary shadow-glow-primary" data-alt="Profile picture of Dr. Adebayo, a computer science lecturer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5h5e9sgfU4tefkzjXtT6YuJI5bbU5vlBp8gMlcdT7w8g7F3C73-Tw_DY71ZuodI_klVXVxYsz_a2rp11bBxPdnuNNeXR53eu4LXFWKSbJWNlCFCjBPWldvbK6k1i1EliUWcT6-N68qqgCa1sCnR6906GJSp-AWR721W8aAqPgEOdmWdcKzxw4bUWh_QSxW_j5U8KzBBKYH9iGQTwLe2DeKVAIKH22dsbkRzX-KBdVnTwQXroLUjnM8xlGQ3gxXdcOBfygR96lhPM");'>
+</div>
+<div class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-accent-success border border-[#141122]"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold tracking-wide uppercase">Dr. Adebayo</h1>
+<p class="text-primary-light text-xs font-mono">ID: CS-FAC-007</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg glass-panel-active group transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary-light group-hover:text-white">dashboard</span>
+<span class="text-white text-sm font-bold tracking-widest uppercase">Command Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white">groups</span>
+<span class="text-gray-300 text-sm font-medium tracking-wide group-hover:text-white">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white">monitoring</span>
+<span class="text-gray-300 text-sm font-medium tracking-wide group-hover:text-white">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white">mail</span>
+<span class="text-gray-300 text-sm font-medium tracking-wide group-hover:text-white">Messages</span>
+<span class="ml-auto bg-primary text-[10px] px-2 py-0.5 rounded-full">3</span>
+</a>
+</div>
+<!-- System Info Footer -->
+<div class="mt-auto border-t border-glass-border pt-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent-success text-sm">wifi</span>
+<p class="text-accent-success text-xs font-mono uppercase">Secure Link Active</p>
+</div>
+<p class="text-gray-500 text-[10px] font-mono">Babcock EWS v4.2 // Build 8921</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="relative z-10 flex-1 flex flex-col h-full overflow-hidden">
+<!-- Top Header & Search -->
+<header class="flex items-center justify-between px-8 py-6">
+<!-- Page Heading -->
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<h2 class="text-white text-2xl font-bold tracking-tight uppercase">System Status: Monitoring</h2>
+<span class="animate-pulse h-2 w-2 rounded-full bg-accent-success shadow-[0_0_10px_#00ff9d]"></span>
+</div>
+<p class="text-gray-400 text-xs font-mono mt-1">Live Feed • Comp. Sci. Dept • Term 2</p>
+</div>
+<!-- Search Bar -->
+<div class="w-[400px]">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary-light">terminal</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-glass-border rounded-lg leading-5 bg-[#141122]/80 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm font-mono transition-all hover:bg-[#1c1830]" placeholder="_EXECUTE COMMAND / SEARCH STUDENT ID..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<span class="text-xs text-gray-600 font-mono border border-gray-700 px-1 rounded">CMD+K</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex gap-4">
+<button class="glass-panel p-2 rounded-lg text-gray-400 hover:text-white hover:border-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="glass-panel p-2 rounded-lg text-gray-400 hover:text-white hover:border-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Grid -->
+<div class="flex-1 p-8 pt-0 overflow-y-auto grid grid-cols-12 gap-6 pb-20">
+<!-- Left Column: Student Roster (3 cols) -->
+<div class="col-span-3 flex flex-col gap-4 h-full">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-sm font-bold uppercase text-gray-400 tracking-wider">Active Watchlist</h3>
+<span class="text-primary text-xs font-mono cursor-pointer hover:underline">VIEW ALL</span>
+</div>
+<div class="glass-panel rounded-xl flex-1 overflow-hidden flex flex-col">
+<div class="p-4 border-b border-glass-border bg-primary/5">
+<div class="flex justify-between text-[10px] text-gray-400 font-mono uppercase">
+<span>Student</span>
+<span>Attendance</span>
+</div>
+</div>
+<div class="overflow-y-auto p-2 space-y-2 custom-scrollbar flex-1">
+<!-- Student Item 1 (Critical) -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors border-l-2 border-accent-alert bg-accent-alert/5 cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="Portrait of student Samuel O." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBM20TWm5iaF0mK-PCtZCklS4HTKAr8yQhAshkIm3QcHMbJnNZl8mK94581hlbuSAdYLXUqgG7usSYYzniV_XuxcM5pBXE61sgyahQJied9R_h16BIlawgW-MRGMjB4GL3pgj7kvuYaD0sXOThxwASmZV-QaMnORWuS3HxAAkL3YwKVSFVYFZTzGzAyehUfaxwywbrfpOOccaPmE1u68wjyn9Gf5TzFUrdICe1qnGmJhmCt3G_b6XIqxQOqvfxJCmGw8oedf2a7-i0')"></div>
+<div>
+<p class="text-white text-sm font-medium group-hover:text-accent-alert transition-colors">Samuel O.</p>
+<p class="text-gray-500 text-[10px] font-mono">ID: 21/0452</p>
+</div>
+</div>
+<div class="relative h-8 w-8 flex items-center justify-center">
+<svg class="transform -rotate-90 w-8 h-8">
+<circle cx="16" cy="16" fill="none" r="12" stroke="#2a2540" stroke-width="3"></circle>
+<circle cx="16" cy="16" fill="none" r="12" stroke="#ff2a2a" stroke-dasharray="75.36" stroke-dashoffset="50" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[8px] font-bold text-accent-alert">32%</span>
+</div>
+</div>
+<!-- Student Item 2 (Warning) -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors border-l-2 border-accent-warning bg-accent-warning/5 cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="Portrait of student Sarah K." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2WPLdzt_OlA7wGD9FIffCe01Me1nKwaAKpzjnEBiJnOz6DM9PF9rGc5TuNBw_2s3wLvmxxiWp-nD2fJKPjN-F_MI74vUxpurEyJkXZSeQ4TNinatAi4LlQL60dTEUCBgSEvOHbQCaPvUlAEDwKFHAbsJEZud6dNlev_dh0kP7bBPUPVR1Pk_LDaJJOQERtaw_kmYyLzv3JyE9IZl4N4NN61seVfms06FBNI-q_MNUWFWYxU7TVB5sUnyz6rvCydPydYpqvVFz_pQ')"></div>
+<div>
+<p class="text-white text-sm font-medium group-hover:text-accent-warning transition-colors">Sarah K.</p>
+<p class="text-gray-500 text-[10px] font-mono">ID: 21/0991</p>
+</div>
+</div>
+<div class="relative h-8 w-8 flex items-center justify-center">
+<svg class="transform -rotate-90 w-8 h-8">
+<circle cx="16" cy="16" fill="none" r="12" stroke="#2a2540" stroke-width="3"></circle>
+<circle cx="16" cy="16" fill="none" r="12" stroke="#ffae00" stroke-dasharray="75.36" stroke-dashoffset="35" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[8px] font-bold text-accent-warning">58%</span>
+</div>
+</div>
+<!-- Student Item 3 (Good) -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors border-l-2 border-transparent cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="Portrait of student Emmanuel J." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzDCJ-s0s48GIGXNYR8Eit97mMcPlaYTh2bHppJee20W84XmhOPjg_HMKYR_4QVmsy6Ghvw3HO-4ZaqlGPB-rS80FH_YAWAvzSehbJoSX7VR9wIDUhxdjqZ-bnF_aqVKbIlh3l-1TMtcn61lxDy1tW9iv9_r-jUldxNH0QgcsEnb576Dn2v0TJAfWEV72MYwWUbuUsz-pdajY8dAlesup3zb-OWo01jF5whQVUVcV4Q_GS3dY-JTQ3_LAQcdQmRfP9rq5u4R2DnAA')"></div>
+<div>
+<p class="text-white text-sm font-medium">Emmanuel J.</p>
+<p class="text-gray-500 text-[10px] font-mono">ID: 21/0102</p>
+</div>
+</div>
+<div class="relative h-8 w-8 flex items-center justify-center">
+<svg class="transform -rotate-90 w-8 h-8">
+<circle cx="16" cy="16" fill="none" r="12" stroke="#2a2540" stroke-width="3"></circle>
+<circle cx="16" cy="16" fill="none" r="12" stroke="#00ff9d" stroke-dasharray="75.36" stroke-dashoffset="10" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[8px] font-bold text-accent-success">92%</span>
+</div>
+</div>
+<!-- Student Item 4 (Good) -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors border-l-2 border-transparent cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="Portrait of student Chidinma A." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAsRZ4sr3zDfhQBTyBtVcPdVxBvITKBA1lcKlVJ8Tp7GskNYhdsXiEaq78DOCuRUlyszC3eO8klQ8wWy2ekH9st1IpULMLZlr11nvI1HWAC99XA-CVku-Ps0tnb3cW18OOSUKjqtSPbwEBPn63NP-ltvLxI7R3TG4jQw4-JdGEV4cFCTzFZg8mjrLT2LgZxmnnqWgPW0V_PY4PtR_HAl03_X3Zxzf4WxghslWeWF_OZ8G-Qv3B1H014yw5_YS89M82aVY0oDfkiOU')"></div>
+<div>
+<p class="text-white text-sm font-medium">Chidinma A.</p>
+<p class="text-gray-500 text-[10px] font-mono">ID: 21/0555</p>
+</div>
+</div>
+<div class="relative h-8 w-8 flex items-center justify-center">
+<svg class="transform -rotate-90 w-8 h-8">
+<circle cx="16" cy="16" fill="none" r="12" stroke="#2a2540" stroke-width="3"></circle>
+<circle cx="16" cy="16" fill="none" r="12" stroke="#00ff9d" stroke-dasharray="75.36" stroke-dashoffset="15" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[8px] font-bold text-accent-success">88%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Column: Main Visualization (6 cols) -->
+<div class="col-span-6 flex flex-col gap-6">
+<!-- Chart Area -->
+<div class="glass-panel rounded-xl p-6 relative flex-1 min-h-[400px] flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-white text-lg font-bold uppercase tracking-wide">Performance Clusters</h3>
+<p class="text-gray-400 text-xs font-mono">Axis X: Attendance | Axis Y: GPA | Cluster: Risk Factor</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-primary/20 hover:bg-primary/40 text-primary-light text-[10px] font-mono uppercase rounded border border-primary/30 transition-colors">3D View</button>
+<button class="px-3 py-1 bg-white/5 hover:bg-white/10 text-gray-400 text-[10px] font-mono uppercase rounded border border-white/10 transition-colors">List View</button>
+</div>
+</div>
+<!-- Faux 3D / Data Viz Area -->
+<div class="flex-1 relative w-full h-full rounded-lg bg-[#0f0c1d] border border-glass-border overflow-hidden">
+<!-- Grid lines for chart -->
+<div class="absolute inset-0" style="background-image: radial-gradient(circle, rgba(50, 17, 212, 0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Floating Nodes (Simulated Data) -->
+<div class="absolute top-1/4 left-1/4 h-3 w-3 rounded-full bg-accent-alert shadow-[0_0_15px_#ff2a2a] animate-pulse" title="Critical Cluster"></div>
+<div class="absolute top-[28%] left-[22%] h-2 w-2 rounded-full bg-accent-alert/70"></div>
+<div class="absolute top-[24%] left-[28%] h-2 w-2 rounded-full bg-accent-alert/70"></div>
+<div class="absolute top-1/2 left-1/2 h-4 w-4 rounded-full bg-primary shadow-[0_0_20px_#3211d4]" title="Average Cluster"></div>
+<div class="absolute top-[45%] left-[55%] h-2 w-2 rounded-full bg-primary/60"></div>
+<div class="absolute top-[52%] left-[48%] h-2 w-2 rounded-full bg-primary/60"></div>
+<div class="absolute top-[55%] left-[52%] h-2 w-2 rounded-full bg-primary/60"></div>
+<div class="absolute bottom-1/4 right-1/4 h-3 w-3 rounded-full bg-accent-success shadow-[0_0_15px_#00ff9d]" title="High Perf Cluster"></div>
+<div class="absolute bottom-[22%] right-[28%] h-2 w-2 rounded-full bg-accent-success/70"></div>
+<!-- Connecting Lines (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30">
+<line stroke="#3211d4" stroke-width="1" x1="25%" x2="50%" y1="25%" y2="50%"></line>
+<line stroke="#3211d4" stroke-width="1" x1="50%" x2="75%" y1="50%" y2="75%"></line>
+</svg>
+<!-- Floating Label -->
+<div class="absolute top-[20%] left-[15%] glass-panel px-2 py-1 rounded border border-accent-alert/30">
+<p class="text-[10px] text-accent-alert font-mono">AT RISK: 3 STUDENTS</p>
+</div>
+</div>
+</div>
+<!-- Bottom Stats Row -->
+<div class="grid grid-cols-2 gap-4 h-32">
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-primary/20 text-primary-light">
+<span class="material-symbols-outlined text-xl">school</span>
+</div>
+<span class="text-accent-success text-xs font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +2.4%
+                            </span>
+</div>
+<div>
+<p class="text-gray-400 text-xs font-medium uppercase">Dept. Avg GPA</p>
+<p class="text-white text-2xl font-bold font-display">3.42</p>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-primary/20 text-primary-light">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+</div>
+<span class="text-accent-warning text-xs font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span> -5.0%
+                            </span>
+</div>
+<div>
+<p class="text-gray-400 text-xs font-medium uppercase">Avg Attendance</p>
+<p class="text-white text-2xl font-bold font-display">78.5%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Alerts & Trends (3 cols) -->
+<div class="col-span-3 flex flex-col gap-6">
+<!-- Critical Alerts Card -->
+<div class="glass-panel rounded-xl p-5 border-t-4 border-t-accent-alert relative overflow-hidden">
+<div class="absolute -right-6 -top-6 h-24 w-24 bg-accent-alert/10 rounded-full blur-xl"></div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-accent-alert animate-pulse">warning</span>
+<h3 class="text-white font-bold uppercase tracking-wider text-sm">Critical Risk</h3>
+</div>
+<div class="flex flex-col gap-1 mb-4">
+<span class="text-4xl font-bold text-white tracking-tight">03</span>
+<span class="text-xs text-gray-400 font-mono">Students fell below 40% threshold this week.</span>
+</div>
+<button class="w-full py-2 bg-accent-alert/10 hover:bg-accent-alert/20 border border-accent-alert/30 text-accent-alert text-xs font-bold uppercase rounded transition-all">
+                        Initiate Intervention
+                    </button>
+</div>
+<!-- Secondary Alert Card -->
+<div class="glass-panel rounded-xl p-5 border-t-4 border-t-accent-warning relative overflow-hidden">
+<div class="absolute -right-6 -top-6 h-24 w-24 bg-accent-warning/10 rounded-full blur-xl"></div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-accent-warning">notification_important</span>
+<h3 class="text-white font-bold uppercase tracking-wider text-sm">Attendance Drop</h3>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center border-b border-white/5 pb-2">
+<span class="text-xs text-gray-300">Bsc. Comp Sci Y2</span>
+<span class="text-xs text-accent-warning font-bold">-15%</span>
+</div>
+<div class="flex justify-between items-center border-b border-white/5 pb-2">
+<span class="text-xs text-gray-300">Software Eng. Y3</span>
+<span class="text-xs text-accent-warning font-bold">-8%</span>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-accent-warning/10 hover:bg-accent-warning/20 border border-accent-warning/30 text-accent-warning text-xs font-bold uppercase rounded transition-all">
+                        View Report
+                    </button>
+</div>
+<!-- Recent Activity Feed -->
+<div class="glass-panel rounded-xl flex-1 flex flex-col p-5">
+<h3 class="text-gray-400 font-bold uppercase tracking-wider text-xs mb-4">System Log</h3>
+<div class="flex flex-col gap-4 overflow-y-auto max-h-[200px] pr-2 custom-scrollbar">
+<div class="flex gap-3">
+<div class="w-1 bg-primary h-full rounded-full"></div>
+<div class="flex flex-col">
+<span class="text-xs text-white">Analysis Complete</span>
+<span class="text-[10px] text-gray-500 font-mono">10:42 AM • System</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-gray-600 h-full rounded-full"></div>
+<div class="flex flex-col">
+<span class="text-xs text-white">Grade Upload: CS201</span>
+<span class="text-[10px] text-gray-500 font-mono">09:15 AM • Admin</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-accent-alert h-full rounded-full"></div>
+<div class="flex flex-col">
+<span class="text-xs text-white">Risk Flag: ID 21/0452</span>
+<span class="text-[10px] text-gray-500 font-mono">Yesterday • Automated</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to inject current date/time if needed or handle basic interactions
+        // Not required by prompt but good for "Live" feel
+    </script>
+</body></html>

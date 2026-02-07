@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Performance Deep Dive | Babcock University</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0814",
+                        "accent-blue": "#4f46e5",
+                        "glass-border": "rgba(50, 17, 212, 0.3)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(20, 17, 34, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-border {
+            box-shadow: 0 0 15px rgba(50, 17, 212, 0.4);
+        }
+        .neon-text {
+            text-shadow: 0 0 8px rgba(50, 17, 212, 0.8);
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(50, 17, 212, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(79, 70, 229, 0.1) 0px, transparent 50%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #292348;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30 min-h-screen overflow-x-hidden">
+<div class="flex h-screen w-full relative bg-mesh">
+<!-- Sidebar Navigation -->
+<aside class="w-20 lg:w-64 border-r border-white/5 flex flex-col items-center lg:items-start py-8 px-4 bg-background-dark/80 backdrop-blur-xl z-50">
+<div class="flex items-center gap-3 mb-12 px-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="hidden lg:block text-xl font-bold tracking-tight">Babcock UI</h2>
+</div>
+<nav class="flex-1 w-full space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-white/50 hover:text-white hover:bg-white/5 rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="hidden lg:block font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white bg-primary/10 border border-primary/20 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="hidden lg:block font-medium">Performance</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/50 hover:text-white hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="hidden lg:block font-medium">Students</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/50 hover:text-white hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="hidden lg:block font-medium">Schedule</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/50 hover:text-white hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="hidden lg:block font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto w-full px-2">
+<div class="glass-card p-4 rounded-2xl border-primary/10 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Lecturer profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1vWk8u9ebAc6mT3OjE_Nz2aPqWPWDDtR2QVs3P2a736pmurt1K8n89WYya1kykO3wCYNmm3qIeGTVNZpZHLhBb_hlfwyssz52cpc0ZFpjqPeHOjtquJ3Qc2b414w5QXNGXMnozuCP44BN_sTqNmi2vM5NoKU5zaNbsX14rgSd7YIlooh3v02SNQNaVTfUBqYSL-JM-kyR790JgKx8GntApCsQRbHvG6d6Wnct9hSDYRO23tSxUD4bKm7bdKAiTQ-GV4CxcujLUVQ')"></div>
+<div class="hidden lg:block">
+<p class="text-xs font-bold uppercase tracking-wider text-white/40 leading-none mb-1">Lecturer</p>
+<p class="text-sm font-bold text-white leading-none">Dr. Okonkwo</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col lg:flex-row h-screen overflow-hidden">
+<!-- Student Portrait Section (Left Cinematic Panel) -->
+<section class="lg:w-[400px] h-full relative group shrink-0">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Modern focused university student portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaHyW3h4Gn5IIfsbwFvjXiLU8nti680k8bXm5xHiE_LamHfYBHgslyekqEY4NRWKrfkg-JlSHrX9RGY7aB_fk7hjuUMWorEoN94Oeq5NV-Hsf9pvPbS6aFkM8sJixWzBAWcfvQBXUtjysKEjFiM3bMSlCpUlI6cPCHBXTNU3FsMQy_Y_bZ536JOUp2ZSOoG3WBRar5PlEMqCUjCtlN2nsC7hJOm3p24zgfgad6M8LG0hom2EyxYKJlzYGRJjQcDpZOthq71GPh-Ns')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent"></div>
+<!-- Floating Info Card -->
+<div class="absolute bottom-8 left-6 right-6 glass-card p-6 rounded-2xl border-white/10 shadow-2xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h1 class="text-3xl font-bold leading-tight tracking-tight">Tunde Adebayo</h1>
+<p class="text-primary font-medium tracking-wide">ID: BU23-0042</p>
+</div>
+<div class="bg-primary/20 border border-primary/40 px-3 py-1 rounded-full">
+<span class="text-xs font-bold text-primary uppercase tracking-tighter">Active</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-white/70">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="text-sm">BSc Computer Science</span>
+</div>
+<div class="flex items-center gap-3 text-white/70">
+<span class="material-symbols-outlined text-sm">stars</span>
+<span class="text-sm">Dean's List (Current)</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+<button class="flex-1 bg-primary hover:bg-primary/80 text-white font-bold py-3 rounded-xl transition-all text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">mail</span>
+                            Contact
+                        </button>
+<button class="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Dashboard Analytics Section -->
+<section class="flex-1 h-full overflow-y-auto custom-scrollbar p-6 lg:p-10 space-y-8 bg-background-dark/40">
+<!-- Top Header Stats -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-4xl font-bold tracking-tighter mb-2">Academic Flight Path</h2>
+<p class="text-white/40 max-w-md">Real-time performance trajectory and predictive academic monitoring for the current session.</p>
+</div>
+<div class="flex items-center gap-8 px-8 py-4 glass-card rounded-2xl border-white/5">
+<div class="text-center">
+<p class="text-xs uppercase tracking-widest text-white/40 mb-1">Current GPA</p>
+<p class="text-3xl font-bold text-primary neon-text">4.85</p>
+</div>
+<div class="h-10 w-px bg-white/10"></div>
+<div class="text-center">
+<p class="text-xs uppercase tracking-widest text-white/40 mb-1">Rank</p>
+<p class="text-3xl font-bold">#4<span class="text-sm font-normal text-white/40">/124</span></p>
+</div>
+</div>
+</div>
+<!-- Main Graph Card -->
+<div class="glass-card p-8 rounded-3xl border-primary/10 relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+                                Grade Trends Over Time
+                            </h3>
+<p class="text-sm text-white/40">Year 1 Semester 1 — Year 4 Semester 1</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded-lg bg-primary/20 text-primary text-xs font-bold border border-primary/30">GPA</button>
+<button class="px-4 py-1.5 rounded-lg bg-white/5 text-white/50 text-xs font-bold border border-white/5">Attendance</button>
+</div>
+</div>
+<div class="h-[300px] w-full mt-4">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 300">
+<defs>
+<lineargradient id="gradient-fill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3211d4" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#3211d4" stop-opacity="0"></stop>
+</lineargradient>
+<filter id="glow">
+<fegaussianblur result="coloredBlur" stddeviation="4"></fegaussianblur>
+<femerge>
+<femergenode in="coloredBlur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<path d="M0,250 C100,230 150,260 200,180 C250,100 300,140 400,120 C500,100 600,80 700,40 L800,20" fill="none" filter="url(#glow)" stroke="#3211d4" stroke-width="4"></path>
+<path d="M0,250 C100,230 150,260 200,180 C250,100 300,140 400,120 C500,100 600,80 700,40 L800,20 V300 H0 Z" fill="url(#gradient-fill)"></path>
+<!-- Data Points -->
+<circle cx="200" cy="180" fill="#3211d4" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="400" cy="120" fill="#3211d4" r="5" stroke="#fff" stroke-width="2"></circle>
+<circle cx="700" cy="40" fill="#3211d4" r="5" stroke="#fff" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-6 text-xs font-bold text-white/30 tracking-widest uppercase">
+<span>Y1S1</span><span>Y1S2</span><span>Y2S1</span><span>Y2S2</span><span>Y3S1</span><span>Y3S2</span><span>Y4S1</span>
+</div>
+</div>
+<!-- Bento Grid Analytics -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Performance vs Class -->
+<div class="lg:col-span-2 glass-card p-6 rounded-3xl border-white/5">
+<h4 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bar_chart_4_bars</span>
+                            Performance vs. Class Average
+                        </h4>
+<div class="space-y-6">
+<div class="group">
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Problem Solving &amp; Algorithms</span>
+<span class="text-primary font-bold">98% <span class="text-white/40 font-normal">/ Avg 72%</span></span>
+</div>
+<div class="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-primary rounded-full w-[98%] shadow-[0_0_10px_rgba(50,17,212,0.5)]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Theoretical Foundations</span>
+<span class="text-primary font-bold">84% <span class="text-white/40 font-normal">/ Avg 78%</span></span>
+</div>
+<div class="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-primary/60 rounded-full w-[84%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Lab &amp; Practical Work</span>
+<span class="text-primary font-bold">92% <span class="text-white/40 font-normal">/ Avg 65%</span></span>
+</div>
+<div class="h-3 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+<div class="h-full bg-primary rounded-full w-[92%] shadow-[0_0_10px_rgba(50,17,212,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Attendance Heatmap -->
+<div class="glass-card p-6 rounded-3xl border-white/5 flex flex-col">
+<h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+                            Attendance
+                        </h4>
+<div class="flex items-center justify-center py-4">
+<div class="relative size-32">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-white/5" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold">94%</span>
+<span class="text-[10px] text-white/40 uppercase tracking-tighter">Consistent</span>
+</div>
+</div>
+</div>
+<!-- Micro Grid -->
+<div class="grid grid-cols-7 gap-1 mt-auto">
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-white/10 rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-white/10 rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+<div class="h-2 bg-primary rounded-sm"></div>
+</div>
+</div>
+</div>
+<!-- Footer Action Area -->
+<div class="flex items-center justify-between glass-card p-6 rounded-3xl border-white/5 bg-primary/5">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-primary/20 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">warning</span>
+</div>
+<div>
+<p class="font-bold">Manual Intervention Required?</p>
+<p class="text-xs text-white/40 uppercase tracking-widest font-medium">Predicted drop in elective course 'CSC412'</p>
+</div>
+</div>
+<button class="bg-primary hover:scale-105 transition-all px-8 py-4 rounded-2xl font-bold shadow-xl shadow-primary/30 flex items-center gap-2 group animate-pulse">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">bolt</span>
+                        Trigger Intervention
+                    </button>
+</div>
+</section>
+</main>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-30">
+<div class="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-primary rounded-full blur-[150px]"></div>
+<div class="absolute bottom-[20%] right-[5%] w-[400px] h-[400px] bg-accent-blue rounded-full blur-[200px]"></div>
+</div>
+</body></html>
